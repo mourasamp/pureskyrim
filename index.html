@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<link rel="icon" href="data:,">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23070a0e'/%3E%3Cpath d='M32 7 L53 32 L32 57 L11 32 Z' fill='%23d9e4ea'/%3E%3C/svg%3E">
 <title>Pure Skyrim: Modpack leve para Skyrim AE</title>
 <meta name="description" content="Pure Skyrim: modpack com 227 mods, visual limpo impulsionado pelo Community Shaders, combate MCO, quests novas e tudo traduzido em PT-BR. Feito com foco em performance.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -171,7 +171,16 @@ details p{margin:0 4px 26px;color:var(--muted);max-width:760px}
 footer{border-top:1px solid var(--line);padding:56px 0 calc(56px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));text-align:center}
 footer .brand{font-size:1.25rem}
 footer p{color:var(--faint);font-size:.92rem;max-width:620px;margin:16px auto 0}
-footer .credit{color:var(--muted)}
+footer .credit{color:var(--muted);font-size:1.02rem}
+footer .credit strong{color:var(--ink)}
+.dev-credit{margin:30px 0 0;font-family:var(--serif);font-size:.82rem;letter-spacing:.16em;text-transform:uppercase;color:#b9c8d2;text-shadow:0 2px 14px rgba(0,0,0,.85)}
+.dev-credit strong{color:#fff}
+.dev-credit .sep{color:#c8d3da;font-size:.62em;vertical-align:.3em;margin:0 .9em}
+.discord{display:inline-flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:20px;border:1px solid var(--line);background:var(--panel);padding:14px 20px}
+.discord .label{font-family:var(--serif);font-size:.72rem;letter-spacing:.26em;text-transform:uppercase;color:var(--gold)}
+.discord strong{color:var(--ice);font-size:1.05rem;letter-spacing:.02em}
+.discord button{font-family:var(--serif);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;background:transparent;border:1px solid var(--line);color:var(--muted);padding:9px 14px;min-height:38px;cursor:pointer}
+.discord button:hover{color:var(--ink);border-color:var(--ice2)}
 @media(max-width:640px){section{padding:76px 0}body{font-size:17px}.hero h1{letter-spacing:.04em}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.gal-grid img{transition:none}}
 </style>
@@ -200,6 +209,7 @@ footer .credit{color:var(--muted)}
     <p class="kicker">Modpack para Skyrim Anniversary Edition</p>
     <h1>Pure<span class="dia">◆</span>Skyrim</h1>
     <p class="sub">227 mods escolhidos a dedo: visual renovado com <strong>Community Shaders</strong> como base, combate moderno, dezenas de horas de quests novas, e tudo traduzido para português. Feito com foco em performance.</p>
+    <p class="dev-credit">Desenvolvido por <strong>mourasamp</strong><span class="sep">◆</span>Discord: <strong>euescutopagode</strong></p>
     <div class="cta">
       <a class="btn" href="#instalacao">Como instalar</a>
       <a class="btn ghost" href="#modlist">Explorar a modlist</a>
@@ -378,7 +388,7 @@ footer .credit{color:var(--muted)}
     <div class="soon">
       <div>
         <h3>Download em breve</h3>
-        <p>O pacote do Pure Skyrim ainda está sendo finalizado e testado. Enquanto isso, deixe o Skyrim AE e o MO2 prontos seguindo os passos 1 a 3. Quando o link sair, é só baixar e ativar o perfil.</p>
+        <p>O pacote do Pure Skyrim ainda está sendo finalizado e testado. Enquanto isso, deixe o Skyrim AE e o MO2 prontos seguindo os passos 1 a 3. Quando o link sair, é só baixar e ativar o perfil. Dúvidas ou sugestões, me chame no Discord: <strong>euescutopagode</strong>.</p>
       </div>
       <span class="badge">Em breve</span>
     </div>
@@ -433,7 +443,7 @@ footer .credit{color:var(--muted)}
       </details>
       <details>
         <summary>O jogo crashou. E agora?</summary>
-        <p>Primeiro, confirme que você iniciou pelo SKSE dentro do MO2 e que nenhum mod foi reordenado. Crashes ao carregar geralmente são mod adicionado por fora ou save antigo. Se o problema persistir, anote onde aconteceu. Relatos assim ajudam a deixar a próxima versão mais estável.</p>
+        <p>Primeiro, confirme que você iniciou pelo SKSE dentro do MO2 e que nenhum mod foi reordenado. Crashes ao carregar geralmente são mod adicionado por fora ou save antigo. Se o problema persistir, anote onde aconteceu. Relatos assim ajudam a deixar a próxima versão mais estável. Se precisar de ajuda, me chame no Discord: <strong>euescutopagode</strong>.</p>
       </details>
       <details>
         <summary>Quando sai o download?</summary>
@@ -446,7 +456,8 @@ footer .credit{color:var(--muted)}
 <footer>
   <div class="wrap">
     <a class="brand" href="#inicio">PURE<span class="dia">◆</span>SKYRIM</a>
-    <p class="credit">Um modpack criado por <strong>mourasamp</strong>: limpo, leve e em português.</p>
+    <p class="credit">Modpack desenvolvido por <strong>mourasamp</strong>.</p>
+    <div class="discord"><span class="label">Discord</span><strong>euescutopagode</strong><button type="button" id="copyDiscord">Copiar</button></div>
     <p>Projeto de fã, sem afiliação com a Bethesda. The Elder Scrolls V: Skyrim é marca da Bethesda Softworks. Todos os mods pertencem aos seus respectivos autores.</p>
   </div>
 </footer>
@@ -522,6 +533,27 @@ navLinks.querySelectorAll('a').forEach(function(a){
     menuBtn.setAttribute('aria-expanded', 'false');
   });
 });
+
+var copyBtn = document.getElementById('copyDiscord');
+if (copyBtn) {
+  copyBtn.addEventListener('click', function(){
+    function done(){
+      copyBtn.textContent = 'Copiado';
+      setTimeout(function(){ copyBtn.textContent = 'Copiar'; }, 2000);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText('euescutopagode').then(done, done);
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = 'euescutopagode';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      done();
+    }
+  });
+}
 
 var sections = ['inicio','galeria','sobre','requisitos','instalacao','modlist','faq'];
 var linkMap = {};
